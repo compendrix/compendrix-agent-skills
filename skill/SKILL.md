@@ -39,3 +39,7 @@ Budget guidance: cache results per URL/domain within a task; do not re-call the 
 ## MCP alternative
 
 An MCP server wrapping these tools lives in this repo (`mcp-server/server.py`) if your runtime prefers tools over raw HTTP.
+
+### POST /v1/email-verify — $0.003 USDC
+Body: `{"email": "jane@acme.com"}`. Returns syntax validity, free/disposable
+flags, MX/SPF/DMARC posture and a 0–100 deliverability score.

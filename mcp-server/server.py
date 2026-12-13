@@ -36,12 +36,18 @@ TOOLS = [
         "description": "SEO/OpenGraph/JSON-LD structure, headings, broken internal links and score for a URL. Costs $0.008 USDC via x402.",
         "inputSchema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]},
     },
+    {
+        "name": "email_verify",
+        "description": "Verify an email address: RFC syntax, free/disposable provider detection, MX/SPF/DMARC DNS checks, deliverability score. Costs $0.003 USDC via x402.",
+        "inputSchema": {"type": "object", "properties": {"email": {"type": "string"}}, "required": ["email"]},
+    },
 ]
 
 ROUTES = {
     "web_to_markdown": "/v1/web-to-markdown",
     "domain_audit": "/v1/domain-audit",
     "seo_schema": "/v1/seo-schema",
+    "email_verify": "/v1/email-verify",
 }
 
 

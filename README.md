@@ -9,6 +9,7 @@ Machine-ready micro-APIs for AI agents, paid per call in **USDC on Base** via th
 | `POST /v1/web-to-markdown` | $0.005 | Clean Markdown + metadata (title, author, date, token estimate, links) from any public URL or PDF |
 | `POST /v1/domain-audit` | $0.010 | DNS, SPF/DMARC, TLS validity/issuer, HTTP security headers, redirects, stack detection — one JSON |
 | `POST /v1/seo-schema` | $0.008 | SEO structure, OpenGraph, JSON-LD/Schema.org, heading hierarchy, broken internal links, 0–100 score |
+| `POST /v1/email-verify` | $0.003 | Email syntax, free/disposable detection, MX/SPF/DMARC checks, deliverability score |
 
 Network: Base mainnet (`eip155:8453`) · Asset: USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`
 
