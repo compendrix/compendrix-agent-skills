@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compendrix-mcp"
+version = "1.0.0"
+description = "MCP server for Compendrix x402 micro-APIs (email verification, web-to-markdown, SEO/schema, domain audit), paid per call in USDC on Base."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["httpx", "eth-account", "x402[httpx,evm]"]
+keywords = ["mcp", "x402", "ai-agents", "email-verification", "usdc", "base"]
+
+[project.urls]
+Homepage = "https://compendrix.com"
+Documentation = "https://docs.compendrix.com"
+Repository = "https://github.com/compendrix/compendrix-agent-skills"
+
+[tool.setuptools]
+py-modules = []

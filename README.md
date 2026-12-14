@@ -35,7 +35,7 @@ Claude Desktop / MCP client config:
 }
 ```
 
-Tools exposed: `web_to_markdown(url)`, `domain_audit(domain)`, `seo_schema(url)`, `catalog()`.
+Tools exposed: `email_verify(email)` ($0.003), `web_to_markdown(url)` ($0.005), `seo_schema(url)` ($0.008), `domain_audit(domain)` ($0.010), `catalog()` (free).
 
 ## Option 2 — Agent skill
 
@@ -91,6 +91,18 @@ console.log(await res.json());
 
 ## Support
 
-api@compendrix.com · https://compendrix.com · Machine-readable summary: https://compendrix.com/llms.txt
+api@compendrix.com · https://compendrix.com · Machine-readable summaries: https://compendrix.com/llms.txt · https://compendrix.com/llms-full.txt · MCP manifest: https://compendrix.com/mcp-manifest.json
 
 MIT License.
+
+## Publishing and MCP directories
+
+This repo ships everything needed to list the server in MCP directories:
+
+- `server.json` — official MCP Registry manifest (`io.github.compendrix/compendrix-mcp`).
+- `smithery.yaml` — Smithery start command + config schema.
+- `package.json` + `bin/compendrix-mcp.js` — npm package (`npx compendrix-mcp`); check the name is still available before publishing.
+- `pyproject.toml` — Python package metadata.
+- Public manifest: https://compendrix.com/mcp-manifest.json (tools, prices, x402 payment details).
+
+Directory checklist: Smithery (connect the GitHub repo, it reads `smithery.yaml`), Glama (submit the GitHub repo URL), PulseMCP (submit the GitHub repo URL), MCP Registry (publish `server.json` with `mcp-publisher` after the npm package is live).

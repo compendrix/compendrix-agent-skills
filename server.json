@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.compendrix/compendrix-mcp",
+  "description": "Pay-per-call micro-APIs for AI agents (email verification, web-to-markdown, SEO/schema, domain audit) via x402 USDC on Base. No account or API key.",
+  "repository": { "url": "https://github.com/compendrix/compendrix-agent-skills", "source": "github" },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "compendrix-mcp",
+      "version": "1.0.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "EVM_PRIVATE_KEY",
+          "description": "Agent wallet private key funded with a little USDC on Base; signs x402 payments locally. Optional.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

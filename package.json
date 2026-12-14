@@ -1,0 +1,12 @@
+{
+  "name": "compendrix-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Compendrix x402 micro-APIs: email verification, web-to-markdown, SEO/schema analysis and domain audits, paid per call in USDC on Base. No account, no API key.",
+  "license": "MIT",
+  "homepage": "https://compendrix.com",
+  "repository": { "type": "git", "url": "https://github.com/compendrix/compendrix-agent-skills" },
+  "keywords": ["mcp", "x402", "ai-agents", "email-verification", "web-scraping", "seo", "domain-audit", "usdc", "base"],
+  "bin": { "compendrix-mcp": "bin/compendrix-mcp.js" },
+  "files": ["bin", "mcp-server", "skill", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" }
+}
