@@ -99,10 +99,15 @@ MIT License.
 
 This repo ships everything needed to list the server in MCP directories:
 
-- `server.json` — official MCP Registry manifest (`io.github.compendrix/compendrix-mcp`).
-- `smithery.yaml` — Smithery start command + config schema.
+- `Dockerfile` — stdio MCP server image with zero secrets (`initialize` and `tools/list` work unconfigured); required by Glama.
+- `server.json` — official MCP Registry manifest (`io.github.compendrix/compendrix-mcp`), validated against the registry schema; tools: `email_verify` $0.003, `web_to_markdown` $0.005, `seo_schema` $0.008, `domain_audit` $0.010 USDC on Base via x402 v2.
 - `package.json` + `bin/compendrix-mcp.js` — npm package (`npx compendrix-mcp`); check the name is still available before publishing.
 - `pyproject.toml` — Python package metadata.
 - Public manifest: https://compendrix.com/mcp-manifest.json (tools, prices, x402 payment details).
 
-Directory checklist: Smithery (connect the GitHub repo, it reads `smithery.yaml`), Glama (submit the GitHub repo URL), PulseMCP (submit the GitHub repo URL), MCP Registry (publish `server.json` with `mcp-publisher` after the npm package is live).
+Directory checklist: Glama (submit the GitHub repo URL; it builds the `Dockerfile`), Official MCP Registry (publish `server.json` with `mcp-publisher` after the npm package is live).
+
+```bash
+docker build -t compendrix-mcp .
+printf '%s\n%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | docker run --rm -i compendrix-mcp
+```
