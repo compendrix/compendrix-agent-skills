@@ -35,6 +35,20 @@ Claude Desktop / MCP client config:
 }
 ```
 
+Cursor (`.cursor/mcp.json`) / any npx-based MCP client, once the npm package is published:
+
+```json
+{
+  "mcpServers": {
+    "compendrix": {
+      "command": "npx",
+      "args": ["-y", "compendrix-mcp"],
+      "env": { "EVM_PRIVATE_KEY": "0x..." }
+    }
+  }
+}
+```
+
 Tools exposed: `email_verify(email)` ($0.003), `web_to_markdown(url)` ($0.005), `seo_schema(url)` ($0.008), `domain_audit(domain)` ($0.010), `catalog()` (free).
 
 ## Option 2 — Agent skill
@@ -111,3 +125,14 @@ Directory checklist: Glama (submit the GitHub repo URL; it builds the `Dockerfil
 docker build -t compendrix-mcp .
 printf '%s\n%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | docker run --rm -i compendrix-mcp
 ```
+
+
+## Registry status
+
+- **Glama:** listed (release 0.1.0), Dockerfile-based build.
+- **Official MCP Registry:** `server.json` in this repo validates against the
+  official schema (`io.github.compendrix/compendrix-mcp`). Publishing requires
+  the npm package `compendrix-mcp` to exist first, then `mcp-publisher publish`
+  with GitHub OAuth as the `compendrix` account.
+- **Smithery:** `smithery.yaml` in this repo (stdio, optional `EVM_PRIVATE_KEY`).
+  Listing is submitted from the Smithery dashboard with the GitHub account.
