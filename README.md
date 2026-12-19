@@ -35,7 +35,7 @@ Claude Desktop / MCP client config:
 }
 ```
 
-Cursor (`.cursor/mcp.json`) / any npx-based MCP client, once the npm package is published:
+Cursor (`.cursor/mcp.json`) / any npx-based MCP client:
 
 ```json
 {
@@ -115,11 +115,11 @@ This repo ships everything needed to list the server in MCP directories:
 
 - `Dockerfile` — stdio MCP server image with zero secrets (`initialize` and `tools/list` work unconfigured); required by Glama.
 - `server.json` — official MCP Registry manifest (`io.github.compendrix/compendrix-mcp`), validated against the registry schema; tools: `email_verify` $0.003, `web_to_markdown` $0.005, `seo_schema` $0.008, `domain_audit` $0.010 USDC on Base via x402 v2.
-- `package.json` + `bin/compendrix-mcp.js` — npm package (`npx compendrix-mcp`); check the name is still available before publishing.
+- `package.json` + `bin/compendrix-mcp.js` — npm package `compendrix-mcp@1.0.0`, live on npm (`npx -y compendrix-mcp`).
 - `pyproject.toml` — Python package metadata.
 - Public manifest: https://compendrix.com/mcp-manifest.json (tools, prices, x402 payment details).
 
-Directory checklist: Glama (submit the GitHub repo URL; it builds the `Dockerfile`), Official MCP Registry (publish `server.json` with `mcp-publisher` after the npm package is live).
+Directories: Glama (listed), npm (`compendrix-mcp@1.0.0`), Official MCP Registry (`io.github.compendrix/compendrix-mcp` v1.0.0).
 
 ```bash
 docker build -t compendrix-mcp .
@@ -130,7 +130,4 @@ printf '%s\n%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' '
 ## Registry status
 
 - **Glama:** listed (release 0.1.0), Dockerfile-based build.
-- **Official MCP Registry:** `server.json` in this repo validates against the
-  official schema (`io.github.compendrix/compendrix-mcp`). Publishing requires
-  the npm package `compendrix-mcp` to exist first, then `mcp-publisher publish`
-  with GitHub OAuth as the `compendrix` account.
+- **Official MCP Registry:** `io.github.compendrix/compendrix-mcp` v1.0.0, published 2026-12-19 and active; npm package `compendrix-mcp@1.0.0` is live.
