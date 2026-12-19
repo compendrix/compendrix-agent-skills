@@ -1,5 +1,5 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.compendrix/compendrix-mcp",
   "description": "x402 APIs: email_verify $0.003, web_to_markdown $0.005, seo_schema $0.008, domain_audit $0.010",
   "repository": {
