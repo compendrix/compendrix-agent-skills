@@ -134,5 +134,3 @@ printf '%s\n%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' '
   official schema (`io.github.compendrix/compendrix-mcp`). Publishing requires
   the npm package `compendrix-mcp` to exist first, then `mcp-publisher publish`
   with GitHub OAuth as the `compendrix` account.
-- **Smithery:** `smithery.yaml` in this repo (stdio, optional `EVM_PRIVATE_KEY`).
-  Listing is submitted from the Smithery dashboard with the GitHub account.
